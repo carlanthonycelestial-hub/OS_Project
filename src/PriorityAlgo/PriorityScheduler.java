@@ -1,3 +1,12 @@
+/*
+ * Preemptive Priority Scheduler
+ * Owner: Kent
+ * Course: ICS26012 - Operating Systems
+ *
+ * Lower priority number means higher priority; preempts the running job when a higher-priority process arrives.
+ *
+ */
+
 package src.PriorityAlgo;
 
 import src.Scheduler.CPUScheduler;

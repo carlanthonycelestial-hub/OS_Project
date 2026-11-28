@@ -1,3 +1,12 @@
+/*
+ * LOOK Disk Scheduling (GUI Panel)
+ * Owner: Carl Celestial
+ * Course: ICS26012 - Operating Systems
+ *
+ * Swing input panel for LOOK disk scheduling collecting track requests, initial head, and direction.
+ *
+ */
+
 package src.LookAlgo;
 
 import javax.swing.*;

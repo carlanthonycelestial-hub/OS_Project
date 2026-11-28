@@ -1,3 +1,12 @@
+/*
+ * Multilevel Queue (MLQ) Scheduler
+ * Owner: Roman
+ * Course: ICS26012 - Operating Systems
+ *
+ * Queue 1 (foreground) uses Round Robin with a time quantum and strict priority over Queue 2 (background, FCFS).
+ *
+ */
+
 package src.MultipleLevelAlgo;
 
 import src.Scheduler.CPUScheduler;

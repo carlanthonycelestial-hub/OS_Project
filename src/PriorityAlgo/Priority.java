@@ -1,3 +1,12 @@
+/*
+ * Preemptive Priority Scheduling (GUI Panel)
+ * Owner: Kent
+ * Course: ICS26012 - Operating Systems
+ *
+ * Lower priority number means higher priority. Swing input/output panel with metrics table and Gantt chart.
+ *
+ */
+
 package src.PriorityAlgo;
 
 import src.Gui.GanttChartPanel;

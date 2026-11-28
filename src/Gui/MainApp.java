@@ -1,3 +1,12 @@
+/*
+ * OS Scheduling Simulator - Main Application Frame
+ * Owner: Zach & Carl Celestial
+ * Course: ICS26012 - Operating Systems
+ *
+ * Entry point and CardLayout navigation shell connecting the main menu, CPU schedulers, and Disk schedulers.
+ *
+ */
+
 package src.Gui;
 
 import javax.swing.*;
@@ -167,7 +176,7 @@ public class MainApp extends JFrame {
 
     private void showAboutDialog() {
         String aboutMessage = "OS CPU & Disk Scheduling Simulator\n\n"
-                + "Group Number: [Insert Group Number]\n\n"
+                + "Group Number: [Group 5]\n\n"
                 + "Group Members:\n"
                 + "\u2022 [Member 1 Zach] - Shortest Job First (SJF)\n"
                 + "\u2022 [Member 2 Roman] - Multilevel Queue\n"

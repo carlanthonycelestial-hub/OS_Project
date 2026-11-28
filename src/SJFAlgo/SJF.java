@@ -1,3 +1,12 @@
+/*
+ * Non-Preemptive Shortest Job First (SJF) Scheduling (GUI Panel)
+ * Owner: Zach
+ * Course: ICS26012 - Operating Systems
+ *
+ * Swing input/output panel for non-preemptive SJF CPU scheduling with metrics table and Gantt chart.
+ *
+ */
+
 package src.SJFAlgo;
 
 import javax.swing.*;

@@ -1,3 +1,12 @@
+/*
+ * SCAN (Elevator) Disk Scheduler
+ * Owner: Pierre
+ * Course: ICS26012 - Operating Systems
+ *
+ * Moves the disk head in the selected direction to the boundary (0 or maxTrack) before reversing direction.
+ *
+ */
+
 package src.ScanAlgo;
 
 import java.util.ArrayList;

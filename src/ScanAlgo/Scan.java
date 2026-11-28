@@ -1,3 +1,12 @@
+/*
+ * SCAN (Elevator) Disk Scheduling (GUI Panel)
+ * Owner: Pierre
+ * Course: ICS26012 - Operating Systems
+ *
+ * Swing input panel for SCAN disk scheduling collecting requests, initial head, max track, and direction.
+ *
+ */
+
 package src.ScanAlgo;
 
 import javax.swing.*;

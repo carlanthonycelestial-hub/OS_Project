@@ -1,3 +1,12 @@
+/*
+ * Disk Scheduling Result Panel
+ * Owner: Carl Celestial
+ * Course: ICS26012 - Operating Systems
+ *
+ * Reusable Swing panel displaying the seek sequence table, total/average seek metrics, and head movement chart.
+ *
+ */
+
 package src.Gui;
 
 import javax.swing.*;

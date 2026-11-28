@@ -1,3 +1,12 @@
+/*
+ * CPU Scheduler Interface & Shared Models
+ * Owner: Carl Celestial
+ * Course: ICS26012 - Operating Systems
+ *
+ * Shared Job, Block, and metric helper methods used by SJF, Priority, and Multilevel Queue schedulers.
+ *
+ */
+
 package src.Scheduler;
 
 import java.util.ArrayList;

@@ -1,3 +1,12 @@
+/*
+ * Non-Preemptive Shortest Job First (SJF) Scheduler
+ * Owner: Zach
+ * Course: ICS26012 - Operating Systems
+ *
+ * Selects the available process with the shortest burst time; ties break by arrival time, then input order.
+ *
+ */
+
 package src.SJFAlgo;
 
 import src.Scheduler.CPUScheduler;

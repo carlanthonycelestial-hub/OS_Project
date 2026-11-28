@@ -1,3 +1,12 @@
+/*
+ * LOOK Disk Scheduler
+ * Owner: Carl Celestial
+ * Course: ICS26012 - Operating Systems
+ *
+ * Moves the disk head in the selected direction only up to the farthest pending request before reversing.
+ *
+ */
+
 package src.LookAlgo;
 
 import java.util.ArrayList;

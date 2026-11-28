@@ -1,3 +1,12 @@
+/*
+ * CPU Gantt Chart Panel
+ * Owner: Zach & Carl Celestial
+ * Course: ICS26012 - Operating Systems
+ *
+ * Reusable Swing panel that renders timeline execution blocks, idle intervals, and hover tooltips.
+ *
+ */
+
 package src.Gui;
 
 import javax.swing.*;

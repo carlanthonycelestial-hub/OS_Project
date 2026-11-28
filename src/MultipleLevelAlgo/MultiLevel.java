@@ -1,3 +1,12 @@
+/*
+ * Multilevel Queue (MLQ) Scheduling (GUI Panel)
+ * Owner: Roman
+ * Course: ICS26012 - Operating Systems
+ *
+ * Swing input/output panel for Multilevel Queue CPU scheduling (Q1 = Round Robin, Q2 = FCFS).
+ *
+ */
+
 package src.MultipleLevelAlgo;
 
 import javax.swing.*;
