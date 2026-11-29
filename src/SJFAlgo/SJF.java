@@ -61,6 +61,7 @@ public class SJF extends JPanel {
         setBorder(new EmptyBorder(15, 20, 15, 20));
         setBackground(new Color(248, 250, 252));
 
+        // Top Header
         JLabel header = new JLabel("Shortest Job First (SJF) - Non-Preemptive", SwingConstants.CENTER);
         header.setFont(new Font("SansSerif", Font.BOLD, 20));
         header.setForeground(new Color(15, 23, 42));
@@ -70,10 +71,12 @@ public class SJF extends JPanel {
         topBar.add(header, BorderLayout.CENTER);
         add(topBar, BorderLayout.NORTH);
 
+        // Input Table Setup
         inputTable.setRowHeight(25);
         inputTable.putClientProperty("terminateEditOnFocusLost", Boolean.TRUE);
         addRows(DEFAULT_ROWS);
 
+        // Row and Action Controls
         JPanel rowButtons = flowPanel(8, 2,
                 button("+ Add Process", this::addSingleRow),
                 button("- Remove Selected", this::removeSelectedRow),
@@ -90,10 +93,12 @@ public class SJF extends JPanel {
         controls.add(rowButtons);
         controls.add(actionButtons);
 
+        // Left Input Panel
         JPanel left = titledPanel("1. Process Input (max " + MAX_PROCESSES + ")");
         left.add(new JScrollPane(inputTable), BorderLayout.CENTER);
         left.add(controls, BorderLayout.SOUTH);
 
+        // Right Output Metrics Panel
         JTable outputTable = new JTable(outputModel);
         outputTable.setRowHeight(25);
         JPanel stats = new JPanel(new GridLayout(3, 1, 6, 6));
@@ -109,12 +114,14 @@ public class SJF extends JPanel {
         right.add(new JScrollPane(outputTable), BorderLayout.CENTER);
         right.add(stats, BorderLayout.SOUTH);
 
+        // Split Center View
         JPanel center = new JPanel(new GridLayout(1, 2, 15, 0));
         center.setOpaque(false);
         center.add(left);
         center.add(right);
         add(center, BorderLayout.CENTER);
 
+        // Bottom Gantt Chart Panel
         JPanel bottom = titledPanel("3. Gantt Chart");
         bottom.setPreferredSize(new Dimension(0, 98));
         bottom.add(gantt, BorderLayout.CENTER);
@@ -122,6 +129,7 @@ public class SJF extends JPanel {
     }
 
     private static JButton button(String text, Runnable action) {
+        // Create bold action button
         JButton b = new JButton(text);
         b.setFont(BOLD_13);
         b.addActionListener(e -> action.run());
@@ -129,6 +137,7 @@ public class SJF extends JPanel {
     }
 
     private static JPanel flowPanel(int hgap, int vgap, JComponent... items) {
+        // Wrap components in a centered transparent FlowLayout panel
         JPanel p = new JPanel(new FlowLayout(FlowLayout.CENTER, hgap, vgap));
         p.setOpaque(false);
         for (JComponent c : items)
@@ -137,6 +146,7 @@ public class SJF extends JPanel {
     }
 
     private static JPanel titledPanel(String title) {
+        // Create bordered white card panel with titled header
         JPanel p = new JPanel(new BorderLayout(8, 8));
         p.setBackground(Color.WHITE);
         p.setBorder(BorderFactory.createTitledBorder(
@@ -146,10 +156,12 @@ public class SJF extends JPanel {
     }
 
     private void showError(String message) {
+        // Show validation error dialog
         JOptionPane.showMessageDialog(this, message, "Input Validation Error", JOptionPane.ERROR_MESSAGE);
     }
 
     private void showAverages(double[] avg) {
+        // Display formatted average CT, TAT, and WT labels
         for (int i = 0; i < avgLabels.length; i++) {
             avgLabels[i].setText("Average " + AVG_NAMES[i] + " Time: "
                     + (avg == null ? "-" : String.format("%.2f", avg[i])) + "ms");
@@ -157,16 +169,19 @@ public class SJF extends JPanel {
     }
 
     private void stopEditing() {
+        // Commit any active cell edit before reading table data
         if (inputTable.isEditing())
             inputTable.getCellEditor().stopCellEditing();
     }
 
     private void selectCell(int row, int col) {
+        // Highlight and scroll to the specified input cell
         inputTable.changeSelection(row, col, false, false);
         inputTable.scrollRectToVisible(inputTable.getCellRect(row, col, true));
     }
 
     private int nextPidNumber() {
+        // Determine next sequential PID number from existing rows
         int max = 0;
         for (int i = 0; i < inputModel.getRowCount(); i++) {
             String pid = cell(i, COL_PID);
@@ -177,11 +192,13 @@ public class SJF extends JPanel {
     }
 
     private void addRows(int count) {
+        // Append blank process rows with auto-generated PIDs
         for (int i = 0; i < count; i++)
             inputModel.addRow(new Object[] { "P" + nextPidNumber(), "", "" });
     }
 
     private void addSingleRow() {
+        // Append one process row if below MAX_PROCESSES
         stopEditing();
         if (inputModel.getRowCount() >= MAX_PROCESSES) {
             JOptionPane.showMessageDialog(this, "The maximum number of processes is " + MAX_PROCESSES + ".",
@@ -193,6 +210,7 @@ public class SJF extends JPanel {
     }
 
     private void removeSelectedRow() {
+        // Delete the selected process row or prompt user to select one
         stopEditing();
         int selected = inputTable.getSelectedRow();
         if (selected == -1) {
@@ -205,6 +223,7 @@ public class SJF extends JPanel {
     }
 
     private void promptAddMultipleRows() {
+        // Prompt user for number of rows to add within remaining capacity
         stopEditing();
         int remaining = MAX_PROCESSES - inputModel.getRowCount();
         if (remaining <= 0) {
@@ -232,6 +251,7 @@ public class SJF extends JPanel {
     }
 
     private void loadSampleData() {
+        // Load sample 5-process SJF dataset into input table
         stopEditing();
         inputModel.setRowCount(0);
         // Sample: 5 processes with staggered arrivals
@@ -241,6 +261,7 @@ public class SJF extends JPanel {
     }
 
     private void resetAll() {
+        // Clear output metrics, Gantt chart, and restore default empty input rows
         stopEditing();
         inputModel.setRowCount(0);
         addRows(DEFAULT_ROWS);
@@ -250,6 +271,7 @@ public class SJF extends JPanel {
     }
 
     private void runSJF() {
+        // Validate input, run SJFScheduler, and update output table and Gantt chart
         stopEditing();
         try {
             List<Job> jobs = readJobs();
@@ -271,11 +293,13 @@ public class SJF extends JPanel {
     }
 
     private String cell(int row, int col) {
+        // Safely read trimmed string value from input table cell
         Object value = inputModel.getValueAt(row, col);
         return value == null ? "" : value.toString().trim();
     }
 
     private List<Job> readJobs() throws InvalidInput {
+        // Validate row count and parse each process into a Job
         int rows = inputModel.getRowCount();
         if (rows == 0)
             throw new InvalidInput(-1, -1, "Please add at least one process before computing.");
@@ -312,6 +336,7 @@ public class SJF extends JPanel {
     }
 
     private int parseField(int row, int col, String where, String name, int min) throws InvalidInput {
+        // Parse integer field and enforce [min, MAX_TIME] bounds
         String text = cell(row, col);
         String range = "a whole number between " + min + " and " + MAX_TIME;
         if (text.isEmpty())

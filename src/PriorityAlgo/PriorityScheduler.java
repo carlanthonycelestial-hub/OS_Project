@@ -27,6 +27,7 @@ public final class PriorityScheduler implements CPUScheduler {
         return "Priority (Preemptive)";
     }
 
+    // Compare by lowest priority value first, then arrival time, then input order
     private static final Comparator<Job> HIGHER_PRIORITY = Comparator.comparingInt((Job j) -> j.priority)
             .thenComparingInt(j -> j.arrival)
             .thenComparingInt(j -> j.index);
@@ -37,11 +38,13 @@ public final class PriorityScheduler implements CPUScheduler {
         int completed = 0;
         int time = 0;
 
+        // Reset remaining burst times before simulation
         for (Job j : jobs) {
             j.remaining = j.burst;
         }
 
         while (completed < n) {
+            // Find the highest-priority arrived job and the earliest future arrival
             Job best = null;
             int nextArrival = Integer.MAX_VALUE;
             for (Job j : jobs) {
@@ -55,17 +58,20 @@ public final class PriorityScheduler implements CPUScheduler {
                 }
             }
 
+            // If no process is ready, record an IDLE block until the next arrival
             if (best == null) {
                 CPUScheduler.appendBlock(blocks, "IDLE", time, nextArrival, true);
                 time = nextArrival;
                 continue;
             }
 
+            // Run the chosen job until it finishes or the next arrival may preempt it
             int runUntil = Math.min(time + best.remaining, nextArrival);
             CPUScheduler.appendBlock(blocks, best.pid, time, runUntil, false);
             best.remaining -= (runUntil - time);
             time = runUntil;
 
+            // Compute completion, turnaround, and waiting times when finished
             if (best.remaining == 0) {
                 best.completion = time;
                 best.turnaround = best.completion - best.arrival;
@@ -77,6 +83,7 @@ public final class PriorityScheduler implements CPUScheduler {
     }
 
     public static double[] averages(List<Job> jobs) {
+        // Delegate average metric calculation to shared helper
         return CPUScheduler.averages(jobs);
     }
 }

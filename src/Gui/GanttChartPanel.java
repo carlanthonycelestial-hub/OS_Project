@@ -43,15 +43,18 @@ public final class GanttChartPanel extends JPanel {
     public GanttChartPanel(String emptyMessage) {
         this.emptyMessage = emptyMessage;
         setBackground(Color.WHITE);
+        // Enable hover tooltips for timeline blocks
         ToolTipManager.sharedInstance().registerComponent(this);
     }
 
     public void setBlocks(List<Block> blocks) {
+        // Update displayed execution blocks and trigger repaint
         this.blocks = blocks;
         repaint();
     }
 
     private int xAt(int time) {
+        // Map simulation time to horizontal pixel coordinate
         int origin = blocks.get(0).start;
         int total = Math.max(blocks.get(blocks.size() - 1).end - origin, 1);
         double pxPerUnit = (double) Math.max(getWidth() - 2 * MARGIN, 100) / total;
@@ -64,6 +67,7 @@ public final class GanttChartPanel extends JPanel {
         Graphics2D g2 = (Graphics2D) g;
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
+        // Show placeholder prompt when no blocks have been computed yet
         if (blocks.isEmpty()) {
             g2.setFont(EMPTY_FONT);
             g2.setColor(Color.GRAY);
@@ -71,6 +75,7 @@ public final class GanttChartPanel extends JPanel {
             return;
         }
 
+        // Draw colored execution rectangles (or gray IDLE blocks) and centered PID labels
         g2.setFont(BLOCK_FONT);
         FontMetrics fm = g2.getFontMetrics();
         int colorIdx = 0;
@@ -103,6 +108,7 @@ public final class GanttChartPanel extends JPanel {
             }
         }
 
+        // Draw start and end timestamps along the bottom of the bar
         g2.setFont(TIME_FONT);
         FontMetrics tfm = g2.getFontMetrics();
         g2.setColor(OUTLINE);
@@ -118,6 +124,7 @@ public final class GanttChartPanel extends JPanel {
     }
 
     private void drawTimeMark(Graphics2D g2, FontMetrics fm, int time, int x, int y) {
+        // Center timestamp label below the given x coordinate
         String str = String.valueOf(time);
         int w = fm.stringWidth(str);
         g2.drawString(str, x - w / 2, y);
@@ -125,6 +132,7 @@ public final class GanttChartPanel extends JPanel {
 
     @Override
     public String getToolTipText(MouseEvent e) {
+        // Return block details when hovering over the chart bar
         if (blocks.isEmpty())
             return null;
         int x = e.getX();

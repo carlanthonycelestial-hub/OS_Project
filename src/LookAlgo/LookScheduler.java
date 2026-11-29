@@ -43,6 +43,7 @@ public final class LookScheduler {
     }
 
     public static List<Step> schedule(int initialHead, boolean movingRight, List<Request> requests) {
+        // Split requests into tracks below and above the initial head
         List<Request> lower = new ArrayList<>();
         List<Request> higher = new ArrayList<>();
 
@@ -60,6 +61,7 @@ public final class LookScheduler {
             }
         }
 
+        // Sort higher tracks ascending and lower tracks descending (tie-break by input order)
         Comparator<Request> asc = Comparator.comparingInt((Request r) -> r.track).thenComparingInt(r -> r.index);
         Comparator<Request> desc = Comparator.comparingInt((Request r) -> r.track).reversed()
                 .thenComparingInt(r -> r.index);
@@ -67,6 +69,7 @@ public final class LookScheduler {
         higher.sort(asc);
         lower.sort(desc);
 
+        // Serve requests in the initial direction first, then reverse
         List<Request> ordered = new ArrayList<>(requests.size());
         if (movingRight) {
             ordered.addAll(higher);
@@ -76,6 +79,7 @@ public final class LookScheduler {
             ordered.addAll(higher);
         }
 
+        // Record each head movement step and seek distance
         List<Step> steps = new ArrayList<>(ordered.size());
         int current = initialHead;
         for (int i = 0; i < ordered.size(); i++) {
@@ -87,6 +91,7 @@ public final class LookScheduler {
     }
 
     public static int totalSeek(List<Step> steps) {
+        // Sum seek distances across all steps
         int total = 0;
         for (Step s : steps)
             total += s.distance;
@@ -94,6 +99,7 @@ public final class LookScheduler {
     }
 
     public static double averageSeek(List<Step> steps) {
+        // Compute average seek distance per request
         return steps.isEmpty() ? 0.0 : (double) totalSeek(steps) / steps.size();
     }
 }

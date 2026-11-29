@@ -17,10 +17,8 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Reusable simple result panel for Disk Scheduling algorithms (SCAN, LOOK, etc.).
- * Displays the seek sequence table, summary metrics, and head movement graph.
- */
+// Displays the seek sequence table, summary metrics, and head movement graph.
+
 public class DiskResultPanel extends JPanel {
     private static final Font BOLD_13 = new Font("SansSerif", Font.BOLD, 13);
 
@@ -123,11 +121,10 @@ public class DiskResultPanel extends JPanel {
         clear();
     }
 
-    /**
-     * Display results and switch view to this panel.
-     */
+    // Display results and switch view to this panel.
+
     public void displayResult(String title, String returnCard, int head, int maxTrack,
-                              List<StepData> steps, int totalMovement, double avgSeek, String seq) {
+            List<StepData> steps, int totalMovement, double avgSeek, String seq) {
         this.backCard = returnCard;
         headerTitle.setText(title + " - Results");
         this.chartHead = head;
@@ -183,7 +180,8 @@ public class DiskResultPanel extends JPanel {
                 min = Math.min(min, Math.min(s.from, s.to));
                 max = Math.max(max, Math.max(s.from, s.to));
             }
-            if (min == max) max = min + 1;
+            if (min == max)
+                max = min + 1;
         }
 
         // Base horizontal line
@@ -211,7 +209,8 @@ public class DiskResultPanel extends JPanel {
             int x = margin + (int) Math.round(((double) (track - min) / (max - min)) * span);
             int y = top + (int) Math.round(((double) i / n) * (bot - top));
 
-            g2.setColor(i == 0 ? new Color(245, 158, 11) : (isBoundary ? new Color(239, 68, 68) : new Color(16, 185, 129)));
+            g2.setColor(
+                    i == 0 ? new Color(245, 158, 11) : (isBoundary ? new Color(239, 68, 68) : new Color(16, 185, 129)));
             g2.fillOval(x - 4, y - 4, 8, 8);
             g2.setColor(new Color(30, 41, 59));
             g2.drawOval(x - 4, y - 4, 8, 8);

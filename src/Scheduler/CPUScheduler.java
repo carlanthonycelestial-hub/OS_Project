@@ -69,6 +69,7 @@ public interface CPUScheduler {
     /** Helper to calculate average Completion, Turnaround, and Waiting times. */
     static double[] averages(List<Job> jobs) {
         if (jobs.isEmpty()) return new double[] { 0, 0, 0 };
+        // Accumulate CT, TAT, and WT across all jobs
         double ct = 0, tat = 0, wt = 0;
         for (Job j : jobs) {
             ct += j.completion;
@@ -82,6 +83,7 @@ public interface CPUScheduler {
     /** Helper to append or merge consecutive execution blocks for the same process. */
     static void appendBlock(List<Block> blocks, String label, int start, int end, boolean idle) {
         if (start >= end) return;
+        // Merge with the previous block if it is the same label/idle state and contiguous
         if (!blocks.isEmpty()) {
             Block last = blocks.get(blocks.size() - 1);
             if (last.idle == idle && last.label.equals(label) && last.end == start) {

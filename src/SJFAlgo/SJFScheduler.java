@@ -27,6 +27,7 @@ public final class SJFScheduler implements CPUScheduler {
         return "SJF";
     }
 
+    // Compare by shortest burst time first, then arrival time, then input order
     private static final Comparator<Job> SHORTEST_FIRST = Comparator.comparingInt((Job j) -> j.burst)
             .thenComparingInt(j -> j.arrival)
             .thenComparingInt(j -> j.index);
@@ -37,6 +38,7 @@ public final class SJFScheduler implements CPUScheduler {
         int time = 0;
 
         while (!pending.isEmpty()) {
+            // Find the shortest arrived job and track the earliest future arrival
             Job next = null;
             int earliestArrival = Integer.MAX_VALUE;
             for (Job j : pending) {
@@ -46,12 +48,14 @@ public final class SJFScheduler implements CPUScheduler {
                 }
             }
 
+            // If no job has arrived yet, add an IDLE block up to the next arrival
             if (next == null) {
                 blocks.add(new Block("IDLE", time, earliestArrival, true));
                 time = earliestArrival;
                 continue;
             }
 
+            // Execute the selected job to completion (non-preemptive) and record metrics
             next.completion = time + next.burst;
             next.turnaround = next.completion - next.arrival;
             next.waiting = next.turnaround - next.burst;
@@ -63,6 +67,7 @@ public final class SJFScheduler implements CPUScheduler {
     }
 
     public static double[] averages(List<Job> jobs) {
+        // Delegate average metric calculation to shared helper
         return CPUScheduler.averages(jobs);
     }
 }

@@ -154,6 +154,7 @@ public class Look extends JPanel {
     }
 
     private List<Request> readRequests() throws Exception {
+        // Validate row count constraints
         int rows = inputModel.getRowCount();
         if (rows == 0) throw new Exception("Please enter at least one request.");
         if (rows > MAX_REQ) throw new Exception("Maximum allowed requests is " + MAX_REQ + ".");
@@ -161,6 +162,7 @@ public class Look extends JPanel {
         List<Request> list = new ArrayList<>();
         Set<String> seen = new HashSet<>();
 
+        // Validate Request ID uniqueness/format and parse track cylinder values
         for (int i = 0; i < rows; i++) {
             String id = cell(i, 0);
             if (!id.matches("^[Rr]\\d+$")) {
@@ -180,6 +182,7 @@ public class Look extends JPanel {
     }
 
     private int parseNumber(String text, int min, int max, String label) throws Exception {
+        // Parse integer input and enforce [min, max] bounds
         if (text.isEmpty()) throw new Exception(label + " cannot be empty.");
         try {
             int val = Integer.parseInt(text);
@@ -189,6 +192,7 @@ public class Look extends JPanel {
     }
 
     private void addRows(int count) {
+        // Append empty request rows with sequential R-prefixed IDs
         int nextNum = inputModel.getRowCount() + 1;
         for (int i = 0; i < count; i++) {
             inputModel.addRow(new Object[] { "R" + (nextNum + i), "" });
@@ -196,6 +200,7 @@ public class Look extends JPanel {
     }
 
     private void addSingleRow() {
+        // Add one row if under the maximum request limit
         if (inputModel.getRowCount() >= MAX_REQ) {
             JOptionPane.showMessageDialog(this, "Limit reached (" + MAX_REQ + ").");
             return;
@@ -204,11 +209,13 @@ public class Look extends JPanel {
     }
 
     private void removeSelectedRow() {
+        // Remove the currently highlighted request row
         int row = inputTable.getSelectedRow();
         if (row != -1) inputModel.removeRow(row);
     }
 
     private void promptAddMultiple() {
+        // Prompt user for how many request rows to append
         int remaining = MAX_REQ - inputModel.getRowCount();
         if (remaining <= 0) return;
         String val = JOptionPane.showInputDialog(this, "How many to add? (1-" + remaining + ")");
@@ -220,6 +227,7 @@ public class Look extends JPanel {
     }
 
     private void loadSampleData() {
+        // Populate standard textbook sample requests and initial head
         headField.setText("53");
         directionBox.setSelectedIndex(0);
         inputModel.setRowCount(0);
@@ -231,6 +239,7 @@ public class Look extends JPanel {
     }
 
     private void resetAll() {
+        // Restore default head, direction, and blank input rows
         headField.setText("53");
         directionBox.setSelectedIndex(0);
         inputModel.setRowCount(0);
@@ -238,17 +247,20 @@ public class Look extends JPanel {
     }
 
     private String cell(int r, int c) {
+        // Safely read trimmed table cell text
         Object v = inputModel.getValueAt(r, c);
         return v == null ? "" : v.toString().trim();
     }
 
     private JLabel createLabel(String text) {
+        // Create bold form label
         JLabel l = new JLabel(text);
         l.setFont(BOLD_FONT);
         return l;
     }
 
     private JButton createButton(String text, Runnable action) {
+        // Create styled action button bound to a Runnable handler
         JButton b = new JButton(text);
         b.setFont(BOLD_FONT);
         b.addActionListener(e -> action.run());
